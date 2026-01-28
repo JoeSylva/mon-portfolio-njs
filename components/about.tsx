@@ -43,7 +43,7 @@ export default function About() {
                   </div>
                   
                   <h3 className="text-2xl font-bold text-foreground mb-2">RANDRIANAHARINJAKA <span className="text-[#0844ACFF]">Joe Sylvain</span></h3>
-                  <p className="text-muted-foreground text-center mb-6">Développeur Full-Stack</p>
+                  <p className="text-muted-foreground text-center mb-6">Développeur Full-Stack & Mobile</p>
                 </div>
               </div>
             </div>

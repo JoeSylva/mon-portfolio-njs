@@ -3,11 +3,39 @@
 import { useState } from "react"
 import { ExternalLink, Github, Eye, Star, Calendar, ArrowUpRight, Users, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import Image from "next/image"
 
 export default function Projects() {
   const [hoveredProject, setHoveredProject] = useState<number | null>(null)
 
   const projects = [
+    {
+      title: "Portfolio Personnel",
+      company: "Projet Personnel",
+      description: "Site portfolio moderne présentant mes compétences, projets et expériences professionnelles",
+      detailedDescription: [
+        "Design moderne et responsive avec animations",
+        "Présentation interactive de mes projets",
+        "Section compétences avec visualisations",
+        "Formulaire de contact fonctionnel",
+        "Optimisation SEO et performances"
+      ],
+      tags: ["Next.js", "TypeScript", "TailwindCSS", "Shadcn/UI", "Framer Motion", "Vercel"],
+      status: "En ligne",
+      //date: "Décembre 2025 - Présent",
+      metrics: {
+        pages: 6,
+        users: "Visiteurs",
+        role: "Designer & Développeur"
+      },
+      links: {
+        github: "https://github.com/JoeSylva/mon-portfolio-njs",
+        demo: "https://mon-portfolio-njs.vercel.app/",
+        details: "https://mon-portfolio-njs.vercel.app/"
+      },
+      image: "/portfolio.png",
+      featured: true
+    },
     {
       title: "Plateforme de Gestion de Salon",
       company: "Skinscare",
@@ -25,13 +53,14 @@ export default function Projects() {
       metrics: {
         modules: 8,
         users: "Multi-centres",
-        role: "Lead Developer"
+        role: "Full-Stack Développeur"
       },
       links: {
-        github: "#",
-        demo: "#",
-        details: "#"
+        github: "https://github.com/JoeSylva",
+        demo: "http://213.199.34.123:3000/",
+        details: "http://213.199.34.123:3000/"
       },
+      image: "/skinscare.PNG",
       featured: true
     },
     {
@@ -44,20 +73,21 @@ export default function Projects() {
         "Documentation numérique et suivi de dossier",
         "Interface administrateur complète"
       ],
-      tags: ["Next.js", "TypeScript", "Spring Boot", "PostgreSQL", "React"],
+      tags: ["Next.js", "TypeScript", "Spring Boot", "PostgreSQL", "React","Material UI", "TailwindCSS"],
       status: "Complété",
       date: "Mars - Juillet 2025",
       metrics: {
         modules: 2,
         users: "Entreprises",
-        role: "Full-Stack Developer"
+        role: "Full-Stack Développeur"
       },
       links: {
         github: "#",
         demo: "#",
         details: "#"
       },
-      featured: true
+      image: "/Capture1.PNG",
+      featured: false
     },
     {
       title: "Gestion du Parc Matériel",
@@ -69,22 +99,24 @@ export default function Projects() {
         "Historique complet des mouvements",
         "Reporting et analytiques"
       ],
-      tags: ["Next.js", "Laravel", "MySQL", "React"],
+      tags: ["ReactJS", "Laravel", "MySQL", "TailwindCSS"],
       status: "Complété",
       date: "Mars - Juillet 2025",
       metrics: {
         modules: 1,
         users: "Administrateurs",
-        role: "Full-Stack Developer"
+        role: "Full-Stack Développeur"
       },
       links: {
-        github: "#",
+        github: "https://github.com/JoeSylva/gestion-parc-materiel-App",
         demo: "#",
         details: "#"
-      }
+      },
+      image: "/image.png", 
+      featured: false
     },
     {
-      title: "Sygefi - Application Mobile Caisse",
+      title: "Sygefi - Application Mobile pour la saisie de Caisse",
       company: "SMMEC",
       description: "Application multiplateforme de saisie de caisse avec impression automatique",
       detailedDescription: [
@@ -103,10 +135,12 @@ export default function Projects() {
         role: "Mobile Developer"
       },
       links: {
-        github: "#",
+        github: "https://github.com/JoeSylva/sygefi--smmec-app",
         demo: "#",
         details: "#"
-      }
+      },
+      image: "/sygefi1.png", 
+      featured: false
     },
     {
       title: "Gestion des Patrimoines",
@@ -127,12 +161,32 @@ export default function Projects() {
         role: "Web Developer"
       },
       links: {
-        github: "#",
+        github: "https://github.com/JoeSylva",
         demo: "#",
         details: "#"
-      }
+      },
+      image: "/patrimoine.png", 
+      featured: false
     },
   ]
+
+  // Fonction pour gérer les clics sur les boutons de démo
+  const handleDemoClick = (project: typeof projects[0]) => {
+    if (project.title === "Portfolio Personnel") {
+      // Pour le portfolio, on reste sur la même page
+      alert("Vous êtes déjà sur mon portfolio ! Cette page montre le code source et les fonctionnalités de ce site.")
+    } else if (project.title.includes("Plateforme de Gestion de Salon")) {
+      window.open(project.links.demo, '_blank')
+    } else {
+      // Pour les projets non déployés
+      alert(`Le projet "${project.title}" est une application interne développée pour ${project.company}.\n\nTechnologies utilisées: ${project.tags.join(', ')}\n\nContactez-moi pour plus d'informations ou une démonstration.`)
+    }
+  }
+
+  // Fonction pour gérer les clics sur les boutons GitHub
+  const handleGithubClick = (project: typeof projects[0]) => {
+    window.open(project.links.github, '_blank')
+  }
 
   return (
     <section id="projects" className="py-24 px-4 md:px-6 bg-gradient-to-r from-amber-500/10 to-orange-500/10 relative overflow-hidden">
@@ -189,6 +243,8 @@ export default function Projects() {
                           ? 'bg-blue-500/20 text-blue-500' 
                           : project.status === 'Production'
                           ? 'bg-green-500/20 text-green-500'
+                          : project.status === 'En ligne'
+                          ? 'bg-purple-500/20 text-purple-500'
                           : 'bg-gray-500/20 text-gray-500'
                       }`}>
                         {project.status}
@@ -223,21 +279,36 @@ export default function Projects() {
                 </div>
               </div>
 
-              {/* Image Placeholder */}
+              {/* Image Preview */}
               <div className="relative h-40 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="w-16 h-16 bg-gradient-to-br from-primary/20 to-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-primary/30 to-primary/20 rounded-full" />
+                {project.image ? (
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={project.image}
+                      alt={`Capture d'écran - ${project.title}`}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="bg-black/50 backdrop-blur-sm rounded-full p-3">
+                        <Eye className="w-6 h-6 text-white" />
+                      </div>
                     </div>
-                    <span className="text-xs text-muted-foreground">
-                      {project.company} • {project.metrics.role}
-                    </span>
                   </div>
-                </div>
-                
-                {/* Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="text-center">
+                      <div className="w-16 h-16 bg-gradient-to-br from-primary/20 to-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-primary/30 to-primary/20 rounded-full" />
+                      </div>
+                      <span className="text-xs text-muted-foreground">
+                        {project.company} • {project.metrics.role}
+                      </span>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Content Footer */}
@@ -266,22 +337,26 @@ export default function Projects() {
                     className="flex-1 bg-transparent hover:bg-primary/5"
                     onClick={(e) => {
                       e.stopPropagation()
-                      window.open(project.links.github, '_blank')
+                      handleGithubClick(project)
                     }}
                   >
                     <Github className="w-4 h-4 mr-2" />
-                    Code
+                    {project.title === "Portfolio Personnel" ? "Voir le code" : "GitHub"}
                   </Button>
                   <Button
                     size="sm"
-                    className="flex-1 bg-green-700 opacity-60 from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70"
+                    className="flex-1 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70"
                     onClick={(e) => {
                       e.stopPropagation()
-                      window.open(project.links.demo, '_blank')
+                      handleDemoClick(project)
                     }}
                   >
                     <Eye className="w-4 h-4 mr-2" />
-                    Détails
+                    {project.title.includes("Skinscare") 
+                      ? "Tester l'app" 
+                      : project.title === "Portfolio Personnel"
+                      ? "Vous y êtes !"
+                      : "Détails"}
                   </Button>
                 </div>
               </div>
@@ -290,6 +365,46 @@ export default function Projects() {
               <div className="absolute inset-0 bg-gradient-to-br from-primary/0 via-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:via-primary/2 group-hover:to-primary/0 transition-all duration-500 -z-10" />
             </div>
           ))}
+        </div>
+
+        {/* Section GitHub */}
+        <div className="text-center mt-16 p-8 bg-gradient-to-br from-card to-card/80 rounded-2xl border border-border/50">
+          <div className="inline-flex items-center gap-3 mb-4">
+            <div className="p-3 bg-gradient-to-br from-primary/20 to-primary/10 rounded-full">
+              <Github className="w-8 h-8 text-primary" />
+            </div>
+            <div className="text-left">
+              <h3 className="text-xl font-bold">Explorez tous mes projets sur GitHub</h3>
+              <p className="text-muted-foreground text-sm">Code source, documentation et contributions</p>
+            </div>
+          </div>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
+            <Button
+              variant="outline"
+              size="lg"
+              className="sm:flex-1 max-w-xs mx-auto"
+              onClick={() => window.open('https://github.com/JoeSylva', '_blank')}
+            >
+              <Github className="w-5 h-5 mr-2" />
+              Visiter github.com/JoeSylva
+              <ArrowUpRight className="w-4 h-4 ml-2" />
+            </Button>
+            
+            <Button
+              variant="default"
+              size="lg"
+              className="sm:flex-1 max-w-xs mx-auto"
+              onClick={() => window.open('https://github.com/JoeSylva/mon-portfolio-njs', '_blank')}
+            >
+              <ExternalLink className="w-5 h-5 mr-2" />
+              Code source de ce portfolio
+            </Button>
+          </div>
+          
+          <p className="text-sm text-muted-foreground mt-6 max-w-2xl mx-auto">
+            Chaque projet dispose d'un dépôt dédié avec documentation complète, instructions d'installation et captures d'écran.
+          </p>
         </div>
 
         {/* Call to Action */}

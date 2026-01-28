@@ -209,7 +209,7 @@ export default function Footer() {
               
               <p className="text-[#8892b0] max-w-md">
                 Passionné par la création d'applications web et mobiles modernes avec les dernières technologies.
-                Spécialisé en développement Full-Stack avec expertise en React, Next.js, Node.js et Flutter.
+                Spécialisé en développement Full-Stack avec expertise en React, Next.js, Nest.js, Laravel et Flutter.
               </p>
               
               {/* Informations de contact */}
