@@ -24,9 +24,9 @@ export default function Experience() {
         "Suivi du personnel, gestion des rôles et affectations aux prestations",
         "Gestion des absences et congés des employés avec impact sur le planning"
       ],
-      tags: ["NestJS", "Next.js", "TypeScript", "ReactJS", "PostgreSQL", "API REST"],
+      tags: ["NestJS", "Next.js", "TypeScript", "ReactJS", "PostgreSQL", "TailwindCSS","Shadcn/UI", "API REST"],
       location: "Antananarivo",
-      type: "Temps plein"
+      type: "Consultant"
     },
     {
       title: "Développeur Full-Stack",
@@ -40,7 +40,7 @@ export default function Experience() {
         "Technologies MadaZef : ReactJS (NextJS), PostgreSQL, API REST, Spring Boot",
         "Technologies gestion parc matériel : ReactJS (NextJS), MySQL, API REST, Laravel"
       ],
-      tags: ["Next.js", "TypeScript", "Spring Boot", "PostgreSQL", "React", "Laravel", "MySQL"],
+      tags: ["Next.js", "TypeScript", "TailwindCSS", "Shadcn/UI", "PostgreSQL", "React", "Laravel", "MySQL","Spring Boot"],
       location: "Antaninarenina, Antananarivo",
       type: "Stage"
     },
@@ -58,7 +58,7 @@ export default function Experience() {
       ],
       tags: ["Flutter", "Laravel", "MySQL", "SQLite", "API REST"],
       location: "Ampasanimalo, Antananarivo",
-      type: "CDD"
+      type: "Stage"
     },
     {
       title: "Développeur Web",
@@ -318,12 +318,12 @@ export default function Experience() {
             <div className="text-sm text-muted-foreground">Expériences</div>
           </div>
           <div className="bg-card/50 rounded-2xl p-6 text-center border border-border/50 hover:scale-105 transition-transform">
-            <div className="text-3xl font-bold text-primary mb-2">7+</div>
+            <div className="text-3xl font-bold text-primary mb-2">3+</div>
             <div className="text-sm text-muted-foreground">Années d'expérience</div>
           </div>
           <div className="bg-card/50 rounded-2xl p-6 text-center border border-border/50 hover:scale-105 transition-transform">
-            <div className="text-3xl font-bold text-primary mb-2">
-              {experiences.reduce((acc, exp) => acc + exp.tags.length, 0)}
+            <div className="text-3xl font-bold text-primary mb-2"> 15+
+              {/* {experiences.reduce((acc, exp) => acc + exp.tags.length, 0)} */}
             </div>
             <div className="text-sm text-muted-foreground">Technologies maîtrisées</div>
           </div>

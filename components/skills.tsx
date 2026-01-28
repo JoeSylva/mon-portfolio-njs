@@ -191,7 +191,7 @@ export default function Skills() {
           </div>
           
           <div className="bg-card/50 rounded-xl p-4 text-center border border-border/30">
-            <div className="text-2xl font-bold text-primary mb-1">90%</div>
+            <div className="text-2xl font-bold text-primary mb-1">80%</div>
             <div className="text-xs text-muted-foreground">Polyvalence</div>
           </div>
         </div>
